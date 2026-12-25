@@ -15,6 +15,16 @@
 
 AI 需要能访问 GitHub、运行本地命令并写入技能目录。只发链接时，AI 可能会先介绍项目。明确说“安装并试用”更可靠。纯聊天工具无法代装，可以直接用 ZIP。
 
+## 用 Skills CLI 装到当前项目
+
+已按上面的方法安装过，就跳过这一步。电脑有 Node.js 和 npx 时，在要使用的项目目录运行下面一行，确认来源和安装范围后再继续。
+
+```sh
+npx skills add suzanncuu-beep/ecommerce-video-studio --skill ecommerce-video-studio --agent codex --copy
+```
+
+在同一项目新开 Codex 对话，输入 `$ecommerce-video-studio`，让它打开咖啡示例。想在多个项目里使用，可以选[个人安装](INSTALL.md)。
+
 ## 先花六秒选一次
 
 1. 完整解压，打开根目录的 **index.html**。不用登录，也不用装 Python 或 FFmpeg。
