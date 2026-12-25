@@ -1,39 +1,43 @@
 # AI 电商视频工作室
 
-**同一条视频，换两个开头。连看前三秒，再决定哪版值得精剪。**
+**同一条带货视频，哪个开头更想让你往下看？** 让 AI 帮你剪两个版本，或直接导入已有成片，连看前三秒，选出值得精剪的那几条。
 
-Ecommerce Video Studio 是一个面向电商编导、剪辑和店主的中文 Skill，也带有可单独运行的本地工具。你提供获准使用的素材和商品资料，智能体帮助整理卖点、镜头和口播。脚本负责合成、检查和选片。
+![无底咖啡手柄实拍，左边先看出液，右边先看压粉](assets/openings.gif)
 
-## 先试一次
+[**下载 ZIP，解压后双击 index.html**](https://github.com/suzanncuu-beep/ecommerce-video-studio/archive/refs/heads/main.zip)　·　[让 AI 安装](INSTALL.md)　·　[看 A 版](assets/espresso/A.mp4)　·　[看 B 版](assets/espresso/B.mp4)
 
-准备 Python 3.10 或更高版本、FFmpeg 和 ffprobe。确保它们在终端可用。进入解压后的 `ecommerce-video-studio` 目录，运行一条命令。
+## 把这句话发给 Codex
 
-```sh
-python -X utf8 scripts/demo.py ../studio-demo
+```text
+帮我安装并试用 https://github.com/suzanncuu-beep/ecommerce-video-studio
+按仓库的 INSTALL.md 安装到我的个人技能目录。保留已有版本，检查剪辑环境，打开咖啡示例让我连看两个开头。只在本地处理。
 ```
 
-打开 `../studio-demo/00_成片选片.html`。点「看前三秒」比较两个开头，再点「选中」和「导出已选片单」。演示用本地生成的测试图和低音量测试信号，无需账号、模型、网络或商品素材。目录已存在时请换一个新目录。
+AI 需要能访问 GitHub、运行本地命令并写入技能目录。只发链接时，AI 可能会先介绍项目。明确说“安装并试用”更可靠。纯聊天工具无法代装，可以直接用 ZIP。
 
-## 有素材时怎么用
+## 先花六秒选一次
 
-例如拍一条折叠收纳盒短视频，A 版先拍拉开抽屉时滚走的笔，B 版先拍盒子展开的动作。第三秒以后用同一段正文，方便判断两个开头的差异。
+1. 完整解压，打开根目录的 **index.html**。不用登录，也不用装 Python 或 FFmpeg。
+2. 点 **连看两个开头**。A 先看咖啡出液，B 先看压粉。点任一视频可看完 13.5 秒。
+3. 选中喜欢的版本，导出 CSV。点 **换成我的 MP4**，一次可选多条，不用准备字幕。这是浏览器预览，不会修改视频。关闭页面前记得导出。
 
-| 想做什么 | 从这里开始 |
-| --- | --- |
-| 找一个能用画面证明的卖点 | [拆解参考片和效果数据](references/research.md) |
-| 把镜头、完整旁白和字幕剪成竖屏成片 | [剪辑说明](references/production.md) · [剪辑参数示例](examples/edit.json) |
-| 检查已有视频、汇编前三秒和导出片单 | [批次与交付](references/delivery.md) |
-| 在智能体里使用 | [技能入口](SKILL.md) · [启动示例](references/start.md) |
+示例只换开头画面。两个版本的音轨和字幕相同，从第 91 帧起共用正文。它能帮你筛选下一批要测的版本。哪条能带来更多订单，仍要看实际投放。
 
-## 在 Codex 中使用
+实拍影像取自 Scott Schiller 的 [Macro Espresso Process](https://commons.wikimedia.org/wiki/File:Macro_Espresso_Process.webm) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)。动图、样片和封面均经过改编。[查看镜头来源与剪辑说明](assets/espresso/CREDITS.md)
 
-将包含 `SKILL.md` 的整个 `ecommerce-video-studio` 文件夹放进 Codex 的用户技能目录（通常为 `~/.codex/skills/`）。若已有同名版本，先备份。打开新会话后可以这样说。
+## 换成你的商品
 
-> 用 $ecommerce-video-studio 先看我提供的素材。找出最能证明卖点的动作，做两版不同的开头，后面共用正文。交付 MP4、同名 SRT、前三秒连看和离线选片页。缺少的镜头请列出来，只在本地处理。
+在已安装技能的 AI 中指定可用目录，试着这样说。
 
-## 使用范围
+> 用 $ecommerce-video-studio 先看我指定的商品素材。挑一个能拍清楚的卖点，A 先展示使用结果，B 先展示操作过程。前三秒只换画面，后面的内容和整条声音都保持一致。缺镜头先告诉我。先交两条 MP4、同名字幕、前三秒连看和选片页，不上传。
 
-- 合成需要完整音轨、允许使用的字体，以及支持 libx264、AAC 和 ASS 的 FFmpeg。仅短镜头检测额外需要 NumPy 和 OpenCV。
-- 随附脚本不调用云端模型，不连接广告账户，不上传或投放。使用智能体时，请另行确认所选客户端和模型的数据处理方式。
-- 包中不含真人影像、商品素材、音色、音乐、字体或账号凭据。技术检查不能替代人工审片，也无法预判成交。
-- 把素材和输出保存在仓库外。反馈问题时请附操作步骤、工具版本与最小复现示例，使用测试文件，勿附客户素材、联系方式或账号信息。
+| 你现在有什么 | 可以做什么 | 需要准备 |
+| --- | --- | --- |
+| 一批已有的 MP4 | 浏览器连看、选片、导出 CSV | 直接打开 index.html，无需字幕 |
+| 参考片和商品资料 | [挑卖点、列出证明动作](references/research.md) | 支持读取素材的智能体 |
+| 授权镜头、声音和字体 | [合成竖屏成片](references/production.md) · [参数示例](examples/edit.json) | Python 3.10+、FFmpeg、ffprobe |
+| 几十条待验收的成片 | [批次检查、开头汇编、离线交接](references/delivery.md) | 同上，缺 SRT 可选跳过字幕检查 |
+
+[完整试跑与依赖说明](references/start.md) · [Skill 入口](SKILL.md) · [反馈问题](https://github.com/suzanncuu-beep/ecommerce-video-studio/issues)
+
+本地页面和随附脚本不上传素材，不连接广告账户，不自动投放。外部 AI 客户端和模型有各自的数据处理方式，请按授权范围使用。反馈时只附工具版本、复现步骤和测试文件，请勿提交客户资料、原始业务素材或凭据。

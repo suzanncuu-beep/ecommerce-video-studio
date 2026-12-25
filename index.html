@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>前三秒选片台 · AI 电商视频工作室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e9;color:#27251e;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;--rust:#a6411e;--line:#dbd5c9}
+main{width:min(1110px,94%);margin:auto;padding:0 0 18px}
+header,footer,.row,.tag,button,.file{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:78px;border-bottom:1px solid var(--line);font-size:15px;letter-spacing:.035em}
+.tag{gap:12px;font-weight:750}.mark{display:flex;align-items:center;justify-content:center;gap:3px;width:38px;height:29px;background:var(--rust);border-radius:8px;transform:rotate(-6deg)}
+.mark:before,.mark:after{content:"";background:#ffe4a5;width:5px;height:14px;transform:skew(-14deg)}
+small,footer{color:#6e6558;font-size:13px}main>section{display:grid;grid-template-columns:34% minmax(0,1fr);gap:5%;margin:clamp(26px,6vh,68px) 0;align-items:center}
+aside{padding:0 3% 0 2%}.category{font-size:13px;color:var(--rust);font-weight:700;letter-spacing:.12em;margin:0 0 1.2rem}
+h1{font:800 clamp(30px,3.35vw,46px)/1.24 system-ui,sans-serif;letter-spacing:-.05em;margin:0}
+h1 span{color:var(--rust)}p{margin:20px 0 24px;color:#62594e;line-height:1.8}button,.file{padding:12px 17px;background:none;font:inherit;color:inherit;cursor:pointer;justify-content:center;gap:9px;font-weight:600;border:1px solid #c6bbab;border-radius:9px;transition:background .16s}
+button:hover,.file:hover{background:#eae2d6}button:focus-visible,.file:focus-within{outline:3px solid #c56b38;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
+#play{width:100%;padding:15px;background:#252c24;color:#fff8e9;border-color:#252c24;font-size:17px}#play:hover{background:#3e4a3a}
+#play:before{content:"";border-left:11px solid #ffcf83;border-block:7px solid transparent}
+#play.playing:before{width:11px;height:14px;border:0;background:linear-gradient(90deg,#ffcf83 36%,transparent 36% 64%,#ffcf83 64%)}
+.row{gap:10px;margin:12px 0 0}.row>*{flex:1;white-space:nowrap;font-size:14px}.file{position:relative}.file input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+#back{border:0;border-radius:0;padding:0;font-size:13px;text-decoration:underline;color:var(--rust)}
+#msg{font-size:13px;color:#6b543e;margin:14px 0 0;min-height:3.2em}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;align-items:start;max-width:min(100%,calc(74vh + 20px));margin:auto;width:100%}
+article{min-width:0}.frame{background:#201c14;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 6px 15px #341f0a12;aspect-ratio:9/16}
+video{display:block;object-fit:contain;width:100%;height:100%}.frame i{pointer-events:none;background:#f8f3e9;color:#312612;font:italic 700 20px Georgia,serif;position:absolute;top:12px;left:12px;display:grid;place-items:center;min-width:34px;height:34px;border-radius:50%;padding:0 5px}
+article.hit .frame{outline:3px solid var(--rust);outline-offset:3px}.cap{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:15px}.cap strong{font-size:16px;overflow-wrap:anywhere;line-height:1.4}.cap button{font-size:13px;flex:none;padding:7px 12px;border-radius:24px}.cap button[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:white}
+footer{border-top:1px solid var(--line);padding:18px 0}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--rust)}[hidden]{display:none!important}
+@media(max-width:880px){main{width:min(94%,640px)}header{height:59px}main>section{grid-template-columns:1fr;gap:18px;margin:25px 0}aside{padding:0}.category{margin-bottom:6px}h1{font-size:clamp(23px,5vw,33px)}h1 br{display:none}p{font-size:14px;margin:8px 0 14px}#msg{min-height:0;margin-top:8px}#cards{gap:16px 10px}#play{font-size:16px;padding:10px}.row{margin-top:8px}.row>*{padding:9px 5px}.cap{flex-wrap:wrap;margin-top:8px}.cap strong{font-size:14px}.cap button{padding:6px 12px}.frame i{top:8px;left:8px;min-width:26px;height:26px;font-size:15px}.frame{border-radius:9px}}
+@media(max-width:490px){header small{font-size:11px}header{font-size:13px}.tag{gap:6px}.mark{width:28px;height:24px}footer{font-size:12px}.cap button{width:100%}#cards{max-width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="tag"><span class="mark"></span>AI 电商视频工作室</div><small>本地预览 · 不上传素材</small></header>
+<section>
+<aside>
+<div class="category" id="category">无底咖啡手柄　/　开头对照</div>
+<h1 id="headline">只看前三秒，<br><span>你会留下哪条？</span></h1>
+<p id="note">A 先看咖啡流下来，B 先看压粉。两条片子用同一条音轨，第三秒后画面也完全相同。</p>
+<button id="play">连看两个开头 · 6 秒</button>
+<div class="row"><label class="file">换成我的 MP4<input type="file" multiple accept="video/mp4,.mp4" id="files" aria-label="换成我的 MP4"></label><button id="save" disabled>导出片单 (0)</button></div>
+<div id="msg" role="status">点视频可看完整样片。选好后导出 CSV 片单。</div>
+<button id="back" hidden>回到咖啡示例</button>
+</aside>
+<div id="cards" aria-label="视频列表"></div>
+</section>
+<footer><span>示例影像　<a href="https://commons.wikimedia.org/wiki/File:Macro_Espresso_Process.webm" target="_blank" rel="noopener noreferrer">Scott Schiller</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> · 已裁切、调速、加字幕与拟音</span><span>只在当前页面保留选择，请及时导出。</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), cards=$("cards"), play=$("play"), msg=$("msg");
+const samples=["A","B"].map((name,i)=>({name:name+".mp4",title:i?"压粉开场":"出液开场",url:"assets/espresso/"+name+".mp4",poster:"assets/espresso/"+name+".jpg",id:name}));
+let list=[], selected=new Set(), running=false, ticket=0, raf=0, demo=true;
+function sync(){
+  $("save").disabled=!selected.size;
+  $("save").textContent="导出片单 ("+selected.size+")";
+}
+function idle(){
+  play.textContent=demo?"连看两个开头 · 6 秒":"连看前三秒 · "+list.length+" 条";
+  play.classList.remove("playing");
+}
+function halt(){
+  ticket++;running=false;cancelAnimationFrame(raf);
+  for(const item of list){item.video.pause();item.card.classList.remove("hit")}
+  idle();
+}
+function fail(i){
+  halt();msg.textContent="无法播放 "+list[i].name+"。请完整解压，或换用浏览器支持的 H.264 MP4。";
+}
+function cue(i){
+  if(i>=list.length){halt();msg.textContent="连看结束。选中想保留的片子，或点视频看完整内容。";return}
+  running=true;const token=++ticket,item=list[i],v=item.video;
+  play.classList.add("playing");play.textContent="停止连看　"+(i+1)+" / "+list.length;
+  msg.textContent="正在看 "+item.id+"　"+item.title;
+  item.card.classList.add("hit");
+  const rect=item.card.getBoundingClientRect();
+  if(rect.bottom<0||rect.top>innerHeight-90)item.card.scrollIntoView({block:"center"});
+  v.currentTime=0;
+  function next(){
+    if(token!==ticket)return;
+    v.pause();v.currentTime=0;item.card.classList.remove("hit");cue(i+1);
+  }
+  function tick(){
+    if(token!==ticket)return;
+    if(v.ended||v.currentTime>=3){next();return}
+    if(v.paused){halt();msg.textContent="已暂停连看，可从头开始。";return}
+    raf=requestAnimationFrame(tick);
+  }
+  v.play().then(()=>{if(token===ticket)tick()}).catch(err=>{
+    if(token!==ticket)return;
+    if(err.name==="NotAllowedError"){halt();msg.textContent="浏览器限制了自动播放，请直接点视频播放。"}else fail(i);
+  });
+}
+play.onclick=()=>{if(running){halt();msg.textContent="已停止连看。";return}halt();cue(0)};
+function load(items,isDemo){
+  halt();
+  for(const item of list){if(item.local)URL.revokeObjectURL(item.url)}
+  selected.clear();cards.replaceChildren();list=items;demo=isDemo;
+  $("back").hidden=demo;
+  $("category").textContent=demo?"无底咖啡手柄　/　开头对照":"本地选片　/　"+list.length+" 条";
+  $("note").textContent=demo?"A 先看咖啡流下来，B 先看压粉。两条片子用同一条音轨，第三秒后画面也完全相同。":"按导入顺序，每条播放前三秒，短片播到结尾。无需字幕。重新导入会清空当前选择。";
+  msg.textContent=demo?"点视频可看完整样片。选好后导出 CSV 片单。":"文件只在浏览器里读取，原片不会被修改。";
+  list.forEach((item,i)=>{
+    const card=document.createElement("article");
+    card.innerHTML='<div class="frame"><video controls playsinline preload="metadata"></video><i></i></div><div class="cap"><strong></strong><button aria-pressed="false">选中</button></div>';
+    const v=card.querySelector("video"),pick=card.querySelector("button");
+    item.video=v;item.card=card;
+    card.querySelector("i").textContent=item.id;
+    card.querySelector("strong").textContent=item.title;
+    v.setAttribute("aria-label",item.id+" "+item.title);
+    if(item.poster)v.poster=item.poster;
+    v.onplay=()=>{if(!list.includes(item))return;if(running&&!card.classList.contains("hit")){halt();v.play().catch(()=>{})}for(const other of list)if(other!==item)other.video.pause()};
+    v.onerror=()=>{if(list.includes(item)&&v.error)fail(i)};
+    v.src=item.url;
+    pick.onclick=()=>{
+      if(selected.has(i))selected.delete(i);else selected.add(i);
+      pick.setAttribute("aria-pressed",String(selected.has(i)));
+      pick.textContent=selected.has(i)?"✓ 已选":"选中";sync();
+    };
+    cards.append(card);
+  });
+  idle();sync();
+}
+function replace(items,d){
+  if(selected.size&&!confirm("切换会清空当前选择。已导出片单或确定放弃？")){for(const x of items)if(x.local)URL.revokeObjectURL(x.url);return}
+  load(items,d)
+}
+$("files").onchange=e=>{
+  const files=[...e.target.files].filter(f=>/\.mp4$/i.test(f.name));e.target.value="";
+  if(!files.length){msg.textContent="请选择 MP4 文件。";return}
+  replace(files.map((f,i)=>({id:String(i+1).padStart(2,"0"),name:f.name,title:f.name,local:true,url:URL.createObjectURL(f)})),false);
+};
+$("back").onclick=()=>replace(samples,true);
+$("save").onclick=()=>{
+  const rows=[["编号","文件名","时长（秒）"]];
+  list.forEach((it,i)=>{if(selected.has(i))rows.push([it.id,it.name,Number.isFinite(it.video.duration)?it.video.duration.toFixed(2):""])});
+  const safe=v=>'"'+String(v).replace(/[\r\n\t]/g," ").replace(/^\s*[=+@-]/,"'$&").replace(/"/g,'""')+'"';
+  const csv="\ufeff"+rows.map(row=>row.map(safe).join(",")).join("\r\n");
+  const a=document.createElement("a");a.download="已选片单.csv";
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+load(samples,true);
+</script></body></html>

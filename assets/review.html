@@ -31,7 +31,7 @@ function select(i,run=false){
  cur=i;let d=items[i];$('msg').textContent='';$('kind').textContent=d.group+' · '+d.voice+' · '+d.seconds.toFixed(1)+' 秒';
  $('lead').textContent=d.intro||'无开场字幕';$('name').textContent=d.name;$('review').textContent=d.review||'';$('bgm').textContent=d.bgm?'配乐　'+d.bgm:'';
  $('join').hidden=!(d.join>0&&d.join<d.seconds);
- v.src=$('movie').href=d.file;$('srt').href=d.srt;draw();
+ v.src=$('movie').href=d.file;$('srt').hidden=!d.srt;if(d.srt)$('srt').href=d.srt;else $('srt').removeAttribute('href');draw();
  if(run)v.play().catch(()=>{});if(run&&innerWidth<850)v.scrollIntoView({block:'center'})
 }
 function play(a,b){if(!v.readyState)return;v.currentTime=a;cut=b;v.play().catch(()=>{})}

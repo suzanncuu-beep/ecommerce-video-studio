@@ -21,3 +21,17 @@
 !/scripts/cut_check.py
 !/scripts/demo.py
 !/scripts/preview.py
+!/.gitattributes
+!/index.html
+!/INSTALL.md
+!/files.json
+!/scripts/install.py
+!/assets/openings.gif
+!/assets/espresso/
+!/assets/espresso/A.mp4
+!/assets/espresso/A.jpg
+!/assets/espresso/A.srt
+!/assets/espresso/B.mp4
+!/assets/espresso/B.jpg
+!/assets/espresso/B.srt
+!/assets/espresso/CREDITS.md
