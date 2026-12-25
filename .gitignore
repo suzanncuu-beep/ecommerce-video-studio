@@ -1,0 +1,23 @@
+# Package sources only. Keep real product files and generated batches outside the repository.
+*
+!/.gitignore
+!/README.md
+!/SKILL.md
+!/agents/
+!/agents/openai.yaml
+!/assets/
+!/assets/compare.html
+!/assets/review.html
+!/examples/
+!/examples/edit.json
+!/references/
+!/references/delivery.md
+!/references/production.md
+!/references/research.md
+!/references/start.md
+!/scripts/
+!/scripts/assemble.py
+!/scripts/batch.py
+!/scripts/cut_check.py
+!/scripts/demo.py
+!/scripts/preview.py
