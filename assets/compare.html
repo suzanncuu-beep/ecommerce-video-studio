@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file: blob:; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原片对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#173d34;font:15px/1.6 "Microsoft YaHei",sans-serif}main{width:min(94%,1160px);margin:0 auto 30px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin:20px 0 14px;border-bottom:1px solid #cbd3ca;padding-bottom:13px}header a{margin-left:auto;color:inherit}h1{font-size:21px;margin:0}section{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;margin:18px 0}article{min-width:0}h2{font-size:17px;margin:8px 0 0;line-height:1.4}small{color:#646958;font-size:13px}p{margin:8px 0}button,select{font:inherit;max-width:100%;border-radius:8px;padding:7px 12px;background:transparent;border:1px solid #b7c6bd;color:inherit;cursor:pointer}.on,button:hover{background:#173d34;color:white}video{margin:10px auto;display:block;border-radius:14px;background:#182b25;width:min(100%,33vh);aspect-ratio:9/16}b{font-size:13px;color:#986130}button.sound{margin:0 auto;display:block;font-size:13px;padding:4px 15px}.note{border-top:1px solid #cbd3ca;padding-top:13px;color:#436259}#new{min-width:225px}@media(max-width:760px){section{gap:8px}h2{font-size:13px}article small,article p{font-size:12px}article button.sound{font-size:11px;padding:4px}nav,header{font-size:13px}h1{font-size:17px}video{border-radius:7px;width:100%}header a{margin:0}b{font-size:11px}}
+</style>
+<main><header><h1 id="title"></h1><a href="00_成片选片.html">返回全部成片 ↗</a></header>
+<nav><select id="new" aria-label="新片"></select><button class="on" id="hook">对比前三秒</button><button id="all">从头连播</button><button id="pause">全部暂停</button></nav>
+<section id="cards"></section><div class="note"><b>看什么</b><p id="advice"></p><small id="window"></small></div></main>
+<script>
+const d=@@DATA@@,$=s=>document.getElementById(s),sel=$('new'),videos=[],buttons=[];
+$('title').textContent=document.title=d.product+' · 原片对照';$('window').textContent=d.context||'';
+let active=0,token=0;
+function chooseSound(i){active=i;videos.forEach((v,j)=>{v.muted=i!==j;buttons[j].textContent=i===j?'正在听这条':'听这条';buttons[j].className='sound'+(i===j?' on':'')})}
+for(let [i,row] of [null,...d.references].entries()){
+ let a=document.createElement('article');a.innerHTML='<b></b><h2></h2><small></small><video controls playsinline preload="auto"></video><button type="button"></button><p></p>';
+ $('cards').append(a);let v=a.querySelector('video'),b=a.querySelector('button');videos.push(v);buttons.push(b);b.onclick=()=>chooseSound(i);
+ a.querySelector('b').textContent=i?row.label:'本轮成片';
+ if(row){v.src=row.file;a.querySelector('h2').textContent=row.title;a.querySelector('small').textContent=row.sub;a.querySelector('p').textContent=row.note}
+}
+function stop(){token++;videos.forEach(v=>v.pause())}
+function change(){stop();let x=d.items[sel.selectedIndex];videos[0].src=x.file;let a=$('cards').firstChild;a.querySelector('h2').textContent=x.name.split('_').at(-1);a.querySelector('small').textContent=x.group+' · '+x.seconds.toFixed(1)+' 秒';a.querySelector('p').textContent=x.intro;$('advice').textContent=x.review;videos.forEach(v=>v.currentTime=0);chooseSound(0)}
+for(let x of d.items)sel.add(new Option(x.name.replaceAll('_',' · '),x.name));
+sel.selectedIndex=Math.min(d.items.length-1,Math.max(0,d.defaultIndex||0));sel.onchange=change;change();
+async function start(limit){
+ stop();let t=token;chooseSound(active);videos.forEach(v=>v.currentTime=0);
+ try{await Promise.all(videos.map(v=>v.play()))}catch(e){if(t===token){stop();$('advice').textContent='请先完整解压。浏览器限制多路播放时可在各播放器单独观看。'}return}
+ if(limit){function step(){if(t!==token)return;let more=false;for(let v of videos){if(v.currentTime>=limit){if(!v.paused){v.pause();v.currentTime=limit}}else if(!v.paused)more=true}if(more)requestAnimationFrame(step)}step()}
+}
+$('hook').onclick=()=>start(3);$('all').onclick=()=>start(0);$('pause').onclick=stop;
+</script></html>

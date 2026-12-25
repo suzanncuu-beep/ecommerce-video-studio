@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 电商视频工作室"
+  short_description: "按卖点分组剪辑电商视频，测试前三秒并在本地筛选和导出片单"
+  default_prompt: "用 $ecommerce-video-studio 读取我的产品资料和授权素材，先盘点，再做分方向的短视频和开头对照。"
