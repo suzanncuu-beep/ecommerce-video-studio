@@ -1,10 +1,12 @@
 # AI 电商视频工作室
 
-**同一条带货视频，哪个开头更想让你往下看？** 让 AI 帮你剪两个版本，或直接导入已有成片，连看前三秒，选出值得精剪的那几条。
+**保留原声和剪辑节奏，把视频里的毛球修剪器换成另一款。** 左边是原机型，右边是虚构的绒汐 S1。看开盒、修剪袖口和按键切档时，机身和屏幕怎么跟着手势变化。
 
-![无底咖啡手柄实拍，左边先看出液，右边先看压粉](assets/openings.gif)
+[![同一段口播下的换品对比，左边是紫色原机型，右边是青绿色绒汐 S1](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/nuvori-preview.webp)](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/nuvori-s1.mp4)
 
-[**下载 ZIP，解压后双击 index.html**](https://github.com/suzanncuu-beep/ecommerce-video-studio/archive/refs/heads/main.zip)　·　[让 AI 安装](INSTALL.md)　·　[看 A 版](assets/espresso/A.mp4)　·　[看 B 版](assets/espresso/B.mp4)
+[**下载完整原声对比 · 52.5 秒 · 9.7 MB**](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/nuvori-s1.mp4)　·　[让 AI 安装](INSTALL.md)　·　[下载工作室 ZIP](https://github.com/suzanncuu-beep/ecommerce-video-studio/archive/refs/heads/main.zip)
+
+这条视频用即梦生成部分镜头，结合本地跟踪合成完成换品。本片仅作技术演示，不代表产品实测或人物代言。工作室提供拆片、剪辑、检查和选片工具，生成新画面需另接模型。
 
 ## 把这句话发给 Codex
 
@@ -26,6 +28,12 @@ npx skills add suzanncuu-beep/ecommerce-video-studio --skill ecommerce-video-stu
 在同一项目新开 Codex 对话，输入 `$ecommerce-video-studio`，让它打开咖啡示例。想在多个项目里使用，可以选[个人安装](INSTALL.md)。
 
 ## 先花六秒选一次
+
+**同一条带货视频，哪个开头更想让你往下看？**
+
+![无底咖啡手柄实拍，左边先看出液，右边先看压粉](assets/openings.gif)
+
+[看 A 版](assets/espresso/A.mp4)　·　[看 B 版](assets/espresso/B.mp4)
 
 1. 完整解压，打开根目录的 **index.html**。不用登录，也不用装 Python 或 FFmpeg。
 2. 点 **连看两个开头**。A 先看咖啡出液，B 先看压粉。点任一视频可看完 13.5 秒。
