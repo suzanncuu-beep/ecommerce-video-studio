@@ -1,5 +1,21 @@
 # AI 电商视频工作室
 
+**同一款商品，哪种开头让你想再看三秒？** 先看两组对照，再用工作室选片。每组只换前三秒的画面，整条声音和后面的镜头都相同。
+
+[**12 秒连看四个开头**](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/four-openings.mp4)　·　[**下载离线体验包 · 34.8 MB**](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/studio-demo-kit.zip)　·　[让 AI 安装](INSTALL.md)
+
+| 玫瑰洗发水 · 15 秒 | 青玉卸妆膏 · 8 秒 |
+| :--- | :--- |
+| [![洗发水两版开头，左边是玻璃球，右边是玫瑰花心](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/rose-shampoo.webp)](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/rose-shampoo.mp4) | [![卸妆膏两版开头，左边是揭膜开盖，右边是挖膏特写](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/jade-balm.webp)](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/jade-balm.mp4) |
+| A 凝露滑过玻璃球　B 凝露落进花心 | A 撕开封膜、拧开金盖　B 一勺挖起膏体 |
+| [看洗发水成片](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/rose-shampoo.mp4) | [看卸妆膏成片](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/jade-balm.mp4) |
+
+**先试用，无需安装。** 把[体验包](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/studio-demo-kit.zip)完整解压，用浏览器打开 **00_成片选片.html**。点「连看全部前三秒」，每款选出喜欢的一版，再点「导出已选片单」保存 CSV。包内有四条完整竖屏样片、分组连看视频和字幕。
+
+两款商品均为虚构设计。即梦生成画面与随片声音，工作室负责剪辑检查、开头汇编和离线选片。示例用来比较创意，不代表产品实测或投放效果。
+
+## 毛球修剪器 · 原声换品对照
+
 **保留原声和剪辑节奏，把视频里的毛球修剪器换成另一款。** 左边是原机型，右边是虚构的绒汐 S1。看开盒、修剪袖口和按键切档时，机身和屏幕怎么跟着手势变化。
 
 [![同一段口播下的换品对比，左边是紫色原机型，右边是青绿色绒汐 S1](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/nuvori-preview.webp)](https://raw.githubusercontent.com/suzanncuu-beep/ecommerce-video-studio/main/showcase/nuvori-s1.mp4)
